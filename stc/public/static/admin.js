@@ -619,7 +619,7 @@ $(function () {
             let $file = $bt.find('[data-file]').data('limit-input', this);
             copyUploadAttrs($in, $file, {
                 'path': '', 'size': 0, 'type': 'gif,png,jpg,jpeg', 'max-width': 0, 'max-height': 0,
-                'cut-width': 0, 'cut-height': 0, 'uptype': '', 'safe': 0, 'hload': 0, 'quality': '1.0', 'number': 0,
+                'cut-width': 0, 'cut-height': 0, 'uptype': '', 'safe': 0, 'hload': 0, 'quality': '1.0', 'limit': 0,
             }).on('push', function (evt, src) {
                 ims.push(src), $in.val(ims.join('|')).trigger('change'), showImageContainer([src]), updateUploadButton();
             }) && (ims.length > 0 && showImageContainer(ims));
@@ -642,8 +642,8 @@ $(function () {
             }
 
             function updateUploadButton() {
-                let number = parseInt(readUploadAttr($in, 'number', 0)) || 0;
-                $file.toggleClass('layui-hide', number > 0 && ims.filter(Boolean).length >= number);
+                let limit = parseInt(readUploadAttr($in, 'limit', 0)) || 0;
+                $file.toggleClass('layui-hide', limit > 0 && ims.filter(Boolean).length >= limit);
             }
         });
     };

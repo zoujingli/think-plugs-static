@@ -33,7 +33,7 @@
 
 该插件会随 ThinkAdmin 版本维护后台所需静态资源和初始化模板。
 
-多图上传控件支持在隐藏输入框上设置 `data-number` 限制图片数量，数量包含已有图片。未设置或设为 `0` 时不限制，例如 `$builder->addUploadMulImage('images', '商品图片', '', false, ['data-number' => 3]);` 最多允许保留 3 张图片。
+多图上传控件支持在隐藏输入框上设置 `data-limit` 限制图片数量，数量包含已有图片。未设置或设为 `0` 时不限制，例如 `$builder->addUploadMulImage('images', '商品图片', '', false, ['data-limit' => 3]);` 最多允许保留 3 张图片。
 
 ### 安装插件
 
